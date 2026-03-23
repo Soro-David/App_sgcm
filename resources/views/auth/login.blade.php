@@ -49,11 +49,11 @@
                     <p>© 2026 SGTC. Tous droits réservés.</p>
                 </div>
             </div>
-
+            
             <!-- Part Droite -->
             <div class="login-right">
                 <div class="form-header">
-                    <h2>Bon retour !</h2>
+                    <h2>Bienvenue !</h2>
                     <p>Veuillez entrer vos informations de connexion.</p>
                 </div>
 

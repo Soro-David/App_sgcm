@@ -53,7 +53,7 @@
             <!-- Part Droite -->
             <div class="login-right">
                 <div class="form-header">
-                    <h2>Bon retour !</h2>
+                    <h2>Bienvenue !</h2>
                     <p>Veuillez entrer vos identifiants administratifs.</p>
                 </div>
 
