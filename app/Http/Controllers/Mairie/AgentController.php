@@ -136,7 +136,7 @@ class AgentController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'genre' => 'required|in:masculin,féminin',
-            'date_naissance' => 'required|date|before:-16 years',
+            'date_naissance' => 'required|date_format:Y-m-d|before:-16 years|after:1900-01-01',
             'type_piece' => 'nullable|string|max:50',
             'numero_piece' => 'nullable|string|max:100',
             'matricule' => 'required|string|max:100',
@@ -254,10 +254,18 @@ class AgentController extends Controller
 
             return redirect()->route('mairie.agents.index')
                 ->with('success', 'Le personnel a été ajouté avec succès. Un e-mail d’invitation a été envoyé.');
+        } catch (\Illuminate\Database\QueryException $e) {
+            $errorCode = $e->errorInfo[1] ?? null;
+            if ($errorCode == 1292) {
+                return redirect()->back()->withInput()->with('error', 'Le format de la date est invalide. Veuillez vérifier les dates saisies.');
+            } elseif ($errorCode == 1062) {
+                return redirect()->back()->withInput()->with('error', 'Une information saisie existe déjà (ex: e-mail, téléphone).');
+            }
+            return redirect()->back()->withInput()->with('error', 'Erreur de base de données : une information fournie est incorrecte.');
         } catch (\Exception $e) {
             return redirect()->back()
                 ->withInput()
-                ->with('error', "Erreur lors de l’enregistrement : {$e->getMessage()}");
+                ->with('error', "Erreur inattendue lors de l’enregistrement : {$e->getMessage()}");
         }
     }
 
@@ -292,7 +300,7 @@ class AgentController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'genre' => 'required|in:masculin,féminin',
-            'date_naissance' => 'required|date|before:-16 years',
+            'date_naissance' => 'required|date_format:Y-m-d|before:-16 years|after:1900-01-01',
             'type_piece' => 'nullable|string|max:50',
             'numero_piece' => 'nullable|string|max:100',
             'matricule' => 'required|string|max:100',
@@ -349,8 +357,16 @@ class AgentController extends Controller
 
             return redirect()->route('mairie.agents.list_agent')
                 ->with('success', "L'agent a été ajouté avec succès. Un e-mail d'invitation a été envoyé.");
+        } catch (\Illuminate\Database\QueryException $e) {
+            $errorCode = $e->errorInfo[1] ?? null;
+            if ($errorCode == 1292) {
+                return redirect()->back()->withInput()->with('error', 'Le format de la date est invalide. Veuillez vérifier les dates saisies.');
+            } elseif ($errorCode == 1062) {
+                return redirect()->back()->withInput()->with('error', 'Une information saisie existe déjà (ex: e-mail, téléphone).');
+            }
+            return redirect()->back()->withInput()->with('error', 'Erreur de base de données : une information fournie est incorrecte.');
         } catch (\Exception $e) {
-            return redirect()->back()->withInput()->with('error', 'Erreur lors de l’enregistrement : '.$e->getMessage());
+            return redirect()->back()->withInput()->with('error', 'Erreur inattendue lors de l’enregistrement : '.$e->getMessage());
         }
     }
 
@@ -420,7 +436,7 @@ class AgentController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'genre' => 'required|in:masculin,féminin',
-            'date_naissance' => 'required|date|before:-16 years',
+            'date_naissance' => 'required|date_format:Y-m-d|before:-16 years|after:1900-01-01',
             'type_piece' => 'nullable|string|max:50',
             'numero_piece' => 'nullable|string|max:100',
             'type_agent' => 'required|string|max:50',
@@ -511,10 +527,18 @@ class AgentController extends Controller
             return redirect()->back()
                 ->with('error', 'Personnel non trouvé.');
 
+        } catch (\Illuminate\Database\QueryException $e) {
+            $errorCode = $e->errorInfo[1] ?? null;
+            if ($errorCode == 1292) {
+                return redirect()->back()->withInput()->with('error', 'Le format de la date est invalide. Veuillez vérifier les dates saisies.');
+            } elseif ($errorCode == 1062) {
+                return redirect()->back()->withInput()->with('error', 'Une information saisie existe déjà (ex: e-mail, téléphone).');
+            }
+            return redirect()->back()->withInput()->with('error', 'Erreur de base de données : une information fournie est incorrecte.');
         } catch (\Exception $e) {
             return redirect()->back()
                 ->withInput()
-                ->with('error', 'Erreur lors de la mise à jour : '.$e->getMessage());
+                ->with('error', 'Erreur inattendue lors de la mise à jour : '.$e->getMessage());
         }
     }
 
@@ -545,7 +569,7 @@ class AgentController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'genre' => 'required|in:masculin,féminin',
-            'date_naissance' => 'required|date|before:-16 years',
+            'date_naissance' => 'required|date_format:Y-m-d|before:-16 years|after:1900-01-01',
             'matricule' => 'required|string|max:100',
             'type_agent' => 'required|string|max:50',
             'adresse' => 'required|string|max:255',
@@ -558,21 +582,33 @@ class AgentController extends Controller
             'date_naissance.before' => 'il Doit avoir au moins 16 ans',
         ]);
 
-        $agent->update([
-            'name' => $request->name,
-            'genre' => $request->genre,
-            'date_naissance' => $request->date_naissance,
-            'matricule' => $request->matricule,
-            'type' => $request->type_agent,
-            'adresse' => $request->adresse,
-            'telephone1' => $request->telephone1,
-            'telephone2' => $request->telephone2,
-            'email' => $request->email,
-            'filiation' => $request->filiation,
-            'nom_urgence' => $request->nom_urgence,
-        ]);
+        try {
+            $agent->update([
+                'name' => $request->name,
+                'genre' => $request->genre,
+                'date_naissance' => $request->date_naissance,
+                'matricule' => $request->matricule,
+                'type' => $request->type_agent,
+                'adresse' => $request->adresse,
+                'telephone1' => $request->telephone1,
+                'telephone2' => $request->telephone2,
+                'email' => $request->email,
+                'filiation' => $request->filiation,
+                'nom_urgence' => $request->nom_urgence,
+            ]);
 
-        return redirect()->route('mairie.agents.list_agent')->with('success', "L'agent a été mis à jour avec succès.");
+            return redirect()->route('mairie.agents.list_agent')->with('success', "L'agent a été mis à jour avec succès.");
+        } catch (\Illuminate\Database\QueryException $e) {
+            $errorCode = $e->errorInfo[1] ?? null;
+            if ($errorCode == 1292) {
+                return redirect()->back()->withInput()->with('error', 'Le format de la date est invalide. Veuillez vérifier les dates saisies.');
+            } elseif ($errorCode == 1062) {
+                return redirect()->back()->withInput()->with('error', 'Une information saisie existe déjà (ex: e-mail, téléphone).');
+            }
+            return redirect()->back()->withInput()->with('error', 'Erreur de base de données : une information fournie est incorrecte.');
+        } catch (\Exception $e) {
+            return redirect()->back()->withInput()->with('error', 'Erreur inattendue lors de la mise à jour : '.$e->getMessage());
+        }
     }
 
     public function editProgramme(string $id)

@@ -59,6 +59,24 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->render(function (Throwable $e, Request $request) {
+            // Interception globale des erreurs de base de données (hors API)
+            if ($e instanceof \Illuminate\Database\QueryException && !($request->is('api/*') || $request->expectsJson())) {
+                $errorCode = $e->errorInfo[1] ?? null;
+                
+                if ($errorCode == 1292) {
+                    return redirect()->back()->withInput()->with('error', 'Le format d\'une date est invalide. Veuillez vérifier les dates saisies.');
+                } elseif ($errorCode == 1062) {
+                    return redirect()->back()->withInput()->with('error', 'Une information saisie existe déjà dans notre système (ex: e-mail, téléphone, ou numéro de pièce).');
+                } elseif ($errorCode == 1451) {
+                    return redirect()->back()->with('error', 'Action impossible : cette donnée est liée à d\'autres enregistrements du système.');
+                } elseif ($errorCode == 1364) {
+                    return redirect()->back()->withInput()->with('error', 'Un champ obligatoire est manquant. Veuillez remplir tous les champs requis.');
+                }
+                
+                // Pour éviter d'afficher des erreurs SQL complexes, on renvoie une erreur générique compréhensible
+                return redirect()->back()->withInput()->with('error', 'Une erreur est survenue lors de l\'enregistrement des données. Veuillez vérifier vos informations.');
+            }
+
             // Gestion des erreurs de méthode HTTP non autorisée (ex: session expirée sur un POST)
             if ($e instanceof \Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException) {
                 if ($request->is('mairie/*')) {
