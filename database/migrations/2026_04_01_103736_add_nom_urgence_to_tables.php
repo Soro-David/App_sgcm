@@ -27,8 +27,8 @@ return new class extends Migration
         }
 
         // finance table (agents de la régie)
-        if (Schema::hasTable('finance') && !Schema::hasColumn('finance', 'nom_urgence')) {
-            Schema::table('finance', function (Blueprint $table) {
+        if (Schema::hasTable('finances') && !Schema::hasColumn('finances', 'nom_urgence')) {
+            Schema::table('finances', function (Blueprint $table) {
                 $table->string('nom_urgence', 200)->nullable()->after('filiation');
             });
         }
@@ -39,7 +39,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        foreach (['agents', 'financiers', 'finance'] as $tableName) {
+        foreach (['agents', 'financiers', 'finances'] as $tableName) {
             if (Schema::hasTable($tableName) && Schema::hasColumn($tableName, 'nom_urgence')) {
                 Schema::table($tableName, function (Blueprint $table) {
                     $table->dropColumn('nom_urgence');
