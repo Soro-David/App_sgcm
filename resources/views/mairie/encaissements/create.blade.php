@@ -42,7 +42,7 @@
                     </div>
                 </div>
                 <div class="d-flex justify-content-center">
-                    <button type="submit" class="btn btn-primary">Ajouter le secteur</button>
+                    <button type="submit" class="btn primary-btn">Ajouter le secteur</button>
                 </div>
             </form>
         </div>

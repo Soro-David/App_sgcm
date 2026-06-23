@@ -24,7 +24,7 @@
                             <tr>
                                 <th>Date de Création</th>
                                 <th>Ajouter Par</th>
-                                <th>Nom et Prénom</th>
+                                <th>Nom complet</th>
                                 <th>Rôle</th>
                                 <th>Email</th>
                                 <th>Action</th>

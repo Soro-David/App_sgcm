@@ -188,12 +188,16 @@ class AgentController extends Controller
         $mairie_ref = $mairie->mairie_ref;
 
         $commercants = Commercant::where('mairie_ref', $mairie_ref)
-            ->select(['id', 'nom', 'num_commerce', 'email', 'telephone', 'created_at'])
+            ->with('typeContribuable') // Charger la relation
+            ->select(['id', 'nom', 'num_commerce', 'email', 'telephone', 'created_at', 'type_contribuable_id'])
             ->orderBy('created_at', 'desc');
 
         return datatables()->of($commercants)
             ->addColumn('checkbox', function ($row) {
                 return '<input type="checkbox" class="contribuable-checkbox form-check-input" value="'.$row->id.'">';
+            })
+            ->addColumn('type_contribuable', function ($row) {
+                return $row->typeContribuable ? $row->typeContribuable->libelle : 'Non défini';
             })
             ->addColumn('action', function ($row) {
                 $editUrl = route('agent.contribuable.edit', $row->id);
@@ -490,8 +494,9 @@ class AgentController extends Controller
         $taxes = Taxe::where('mairie_ref', $mairie_ref)->get();
 
         $selectedTaxes = $commercant->taxes->pluck('id')->toArray();
+        $type_contribuables = TypeContribuable::where('mairie_ref', $mairie_ref)->get();
 
-        return view('agent.contribuable.edit', compact('commercant', 'secteurs', 'taxes', 'selectedTaxes'));
+        return view('agent.contribuable.edit', compact('commercant', 'secteurs', 'taxes', 'selectedTaxes', 'type_contribuables'));
     }
 
     public function update_commercant(Request $request, Commercant $commercant)
@@ -502,8 +507,13 @@ class AgentController extends Controller
             'telephone' => 'nullable|string|max:20',
             'adresse' => 'nullable|string|max:255',
             'secteur_id' => 'required|exists:secteurs,id',
+            'type_contribuable_id' => 'required|exists:type_contribuables,id',
             'taxe_ids' => 'required|array',
             'taxe_ids.*' => 'exists:taxes,id',
+            'nom_urgence' => 'required|string|max:200',
+            'filiation' => 'required|string|max:150',
+            'telephone2' => 'required|string|max:20',
+            'date_naissance' => 'required|date'
         ]);
 
         $commercant->update($validated);

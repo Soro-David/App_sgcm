@@ -21,6 +21,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // TrustProxies en priorité pour que ngrok génère les bonnes URLs HTTPS
+        $middleware->priority([
+            \App\Http\Middleware\TrustProxies::class,
+        ]);
+
+        $middleware->prepend(\App\Http\Middleware\TrustProxies::class);
+
         // Alias des middlewares
         $middleware->alias([
             'auth' => \App\Http\Middleware\Authenticate::class,

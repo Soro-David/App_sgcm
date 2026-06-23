@@ -11,6 +11,7 @@ class HistoriqueRecharge extends Model
 
     protected $fillable = [
         'commercant_id',
+        'agent_id',
         'montant',
         'reference',
         'mode_paiement',
@@ -20,5 +21,10 @@ class HistoriqueRecharge extends Model
     public function commercant()
     {
         return $this->belongsTo(Commercant::class);
+    }
+
+    public function agent()
+    {
+        return $this->belongsTo(Agent::class);
     }
 }

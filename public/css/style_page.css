@@ -436,6 +436,7 @@ label.form-label {
     font-size: 1.5rem;
     font-weight: 600;
     border-radius: 8px;
+    
 }
 
 @media (max-width: 576px) {

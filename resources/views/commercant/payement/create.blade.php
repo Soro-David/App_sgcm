@@ -111,6 +111,7 @@
     <script>
         window.payementConfig = {
             historiqueUrl: "{{ route('commercant.payement.historique') }}",
+            selectionUrl: "{{ route('commercant.payement.selection') }}",
         };
     </script>
     <script src="{{ asset('assets/js/commercant_payement.js') }}"></script>

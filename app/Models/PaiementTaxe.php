@@ -20,6 +20,7 @@ class PaiementTaxe extends Model
         'statut',
         'periode',
         'recette_effectuee',
+        'mode_paiement',
     ];
 
     protected $casts = [

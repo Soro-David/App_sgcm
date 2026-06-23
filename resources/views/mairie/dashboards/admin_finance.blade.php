@@ -34,13 +34,13 @@
                     </div>
                     <div class="btn-group bg-light p-1 rounded-pill shadow-sm">
                         <a href="{{ route('mairie.dashboard.index', ['filter' => 'jour']) }}"
-                            class="btn btn-sm {{ $stats['currentFilter'] === 'jour' ? 'btn-primary rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Jour</a>
+                            class="btn btn-sm {{ $stats['currentFilter'] === 'jour' ? 'primary-btn rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Jour</a>
                         <a href="{{ route('mairie.dashboard.index', ['filter' => 'mois']) }}"
-                            class="btn btn-sm {{ $stats['currentFilter'] === 'mois' ? 'btn-primary rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Mois</a>
+                            class="btn btn-sm {{ $stats['currentFilter'] === 'mois' ? 'primary-btn rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Mois</a>
                         <a href="{{ route('mairie.dashboard.index', ['filter' => 'annee']) }}"
-                            class="btn btn-sm {{ $stats['currentFilter'] === 'annee' ? 'btn-primary rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Année</a>
+                            class="btn btn-sm {{ $stats['currentFilter'] === 'annee' ? 'primary-btn rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Année</a>
                         <a href="{{ route('mairie.dashboard.index', ['filter' => 'tout']) }}"
-                            class="btn btn-sm {{ $stats['currentFilter'] === 'tout' ? 'btn-primary rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Tout</a>
+                            class="btn btn-sm {{ $stats['currentFilter'] === 'tout' ? 'primary-btn rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Tout</a>
                     </div>
                 </div>
             </div>
@@ -196,7 +196,7 @@
                 <div class="premium-card p-4">
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <h5 class="fw-bold mb-0">Agents Actuellement en Ligne</h5>
-                        <button class="btn btn-primary btn-sm rounded-pill px-4" id="refresh-users">
+                        <button class="btn primary-btn btn-sm rounded-pill px-4" id="refresh-users">
                             <i class="fas fa-sync-alt me-2"></i> Actualiser
                         </button>
                     </div>

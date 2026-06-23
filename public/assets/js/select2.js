@@ -1,6 +1,8 @@
 $(document).ready(function () {
-    $('.select2').select2({
+    $('#taxe_ids').select2({
+        theme: 'bootstrap-5',
         width: '100%',
-        placeholder: "-- Sélectionnez une ou plusieurs taxes --"
+        placeholder: "-- Sélectionnez une ou plusieurs taxes --",
+        allowClear: true
     });
 });

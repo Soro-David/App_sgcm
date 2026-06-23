@@ -18,7 +18,7 @@
             <div class="col d-flex justify-content-between align-items-center flex-wrap">
                 <h1 class="h3 mb-2">Liste des Commerçants</h1>
                 <div class="d-flex gap-2">
-                    <button id="printSelectedBtn" class="btn btn-primary d-none">
+                    <button id="printSelectedBtn" class="btn primary-btn d-none">
                         <i class="fas fa-print me-1"></i> Imprimer la sélection
                     </button>
                     <a href="{{ route('mairie.commerce.print_bulk_cards', ['ids' => 'all']) }}" target="_blank"
@@ -43,7 +43,8 @@
                                 </th>
                                 <th>Date de Création</th>
                                 <th>Numero Commerce</th>
-                                <th>Nom et Prénom</th>
+                                <th>Nom complet</th>
+                                <th>Type contribuable</th>
                                 <th>Email</th>
                                 <th>Téléphone</th>
                                 <th>Recenseur</th>

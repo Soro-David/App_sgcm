@@ -139,6 +139,9 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('mairie.paiement.index') }}">Paiements Taxes</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('mairie.recharge.history.index') }}">Rechargements</a>
+                            </li>
                         </ul>
                     </div>
                 </li>
@@ -226,6 +229,9 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('mairie.paiement.index') }}">Liste de
                                     payements</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('mairie.recharge.history.index') }}">Rechargements</a>
                             </li>
                         </ul>
                     </div>

@@ -24,7 +24,7 @@
                     <a href="{{ route('mairie.taxe.export.pdf') }}" class="btn btn-outline-danger">
                         <i class="fas fa-file-pdf"></i> PDF
                     </a>
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTaxeModal">
+                    <button class="btn primary-btn" data-bs-toggle="modal" data-bs-target="#addTaxeModal">
                         <i class="fas fa-plus"></i> Ajouter une taxe
                     </button>
                 </div>
@@ -46,7 +46,7 @@
                             required>
                     </div>
                     <div class="col-auto">
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn primary-btn">
                             <i class="fas fa-upload"></i> Importer
                         </button>
                     </div>

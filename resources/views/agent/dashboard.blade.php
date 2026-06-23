@@ -252,17 +252,23 @@
                         @endif
 
                         @if ($isRecouvrement)
-                            <div class="col-md-4">
-                                <a href="{{ route('agent.encaissement.index') }}"
-                                    class="btn btn-secondary w-100 py-3 rounded-pill shadow-sm">
-                                    <i class="fas fa-wallet me-2"></i> Faire Encaissement
-                                </a>
-                            </div>
-                            <div class="col-md-4">
-                                <a href="{{ route('agent.profile') }}"
-                                    class="btn btn-light w-100 py-3 rounded-pill border shadow-sm">
-                                    <i class="fas fa-chart-line me-2"></i> Mon Bilan Financier
-                                </a>
+                            <div class="col-12">
+                                <div class="premium-card">
+                                    <h5 class="text-uppercase fw-bold mb-3" style="letter-spacing: 0.5px;">ACTIONS RAPIDES</h5>
+                                    <hr class="mb-4 opaity-25">
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <a href="{{ route('agent.encaissement.index') }}" class="btn btn-primary w-100 py-3 px-2 rounded-pill fw-bold d-flex align-items-center justify-content-center">
+                                                <i class="fas fa-credit-card me-1 me-md-2"></i> <span>Encaissement</span>
+                                            </a>
+                                        </div>
+                                        <div class="col-6">
+                                            <a href="{{ route('agent.profile') }}" class="btn btn-outline-primary w-100 py-3 px-2 rounded-pill fw-bold d-flex align-items-center justify-content-center">
+                                                <i class="fas fa-chart-line me-1 me-md-2"></i> <span>Mon Bilan</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         @endif
 

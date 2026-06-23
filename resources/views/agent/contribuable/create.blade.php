@@ -83,34 +83,39 @@
                         {{-- Section du formulaire en deux colonnes --}}
                         <div class="row g-3 mt-3">
                             <div class="col-md-6">
-                                <label for="nom" class="form-label">Nom & Prénom</label>
+                                <label for="nom" class="form-label">Nom & Prénom <span
+                                    class="text-danger">*</span> </label>
                                 <input type="text" class="form-control" id="nom" name="nom" required
                                     value="{{ old('nom') }}">
                             </div>
 
                             <div class="col-md-6">
-                                <label for="num_commerce" class="form-label">Numéro de commerce</label>
+                                <label for="num_commerce" class="form-label">Numéro de commerce <span
+                                    class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="num_commerce" name="num_commerce"
                                     value="{{ $num_commerce }}" readonly>
                             </div>
                             <div class="col-md-6">
-                                <label for="email" class="form-label">Adresse E-mail</label>
+                                <label for="email" class="form-label">Adresse E-mail </label>
                                 <input type="email" class="form-control" id="email" name="email"
                                     value="{{ old('email') }}">
                             </div>
                             <div class="col-md-6">
-                                <label for="telephone" class="form-label">Numéro de Téléphone</label>
+                                <label for="telephone" class="form-label">Numéro de Téléphone <span
+                                    class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="telephone" maxlength="10" minlength="10"
                                     name="telephone" value="{{ old('telephone') }}"
                                     oninput="this.value = this.value.replace(/[^0-9]/g, '');" required>
                             </div>
                             <div class="col-md-6">
-                                <label for="adresse" class="form-label">Adresse</label>
+                                <label for="adresse" class="form-label">Adresse <span
+                                    class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="adresse" name="adresse"
                                     value="{{ old('adresse') }}">
                             </div>
                             <div class="col-md-6">
-                                <label for="secteur_id" class="form-label">Secteur d'activités</label>
+                                <label for="secteur_id" class="form-label">Secteur d'activités <span
+                                    class="text-danger">*</span></label>
                                 <select name="secteur_id" id="secteur_id" class="form-select" required>
                                     <option value="" disabled selected>-- Sélectionnez un secteur --</option>
                                     @foreach ($nomsSecteurs as $secteur)
@@ -120,7 +125,8 @@
                             </div>
                             <div class="col-md-6 d-flex align-items-end">
                                 <div class="flex-grow-1 me-2">
-                                    <label for="type_contribuable" class="form-label">Type Contribuable</label>
+                                    <label for="type_contribuable" class="form-label">Type Contribuable <span
+                                    class="text-danger">*</span></label>
                                     <select name="type_contribuable_id" id="type_contribuable"
                                         class="form-select select2-com w-100" required>
                                         <option value="" disabled selected>-- Sélectionnez un type --</option>
@@ -137,16 +143,18 @@
                                 </button>
                             </div>
                             <div class="col-md-6">
-                                <label for="taxe_ids" class="form-label">Taxe(s) applicable(s)</label>
+                                <label for="taxe_ids" class="form-label">Taxe(s) applicable(s) <span
+                                    class="text-danger">*</span></label>
                                 <select name="taxe_ids[]" id="taxe_ids" class="form-select select2 w-100" multiple
                                     required>
-                                    @foreach ($taxes as $taxe)
+                                    @foreach ($taxes as $taxe)  
                                         <option value="{{ $taxe->id }}">{{ $taxe->nom }}</option>
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-md-6">
-                                <label for="type_piece" class="form-label">Type de pièce</label>
+                            <div class="col-md-4">
+                                <label for="type_piece" class="form-label">Type de pièce <span
+                                    class="text-danger">*</span></label>
                                 <select name="type_piece" id="type_piece" class="form-select" required>
                                     <option value="" disabled selected>-- Sélectionnez --</option>
                                     <option value="cni">CNI</option>
@@ -156,23 +164,64 @@
                                     <option value="autre">Autre</option>
                                 </select>
                             </div>
-                            <div class="col-md-6">
-                                <label for="numero_piece" class="form-label">N° Pièce</label>
+                            <div class="col-md-4">
+                                <label for="numero_piece" class="form-label">N° Pièce <span
+                                    class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="numero_piece" name="numero_piece"
                                     value="{{ old('numero_piece') }}">
                             </div>
-                            <div class="col-md-6 d-none" id="autre_type_piece_container">
+                             {{-- Date de naissance --}}
+                        <div class="col-md-4 mb-4">
+                            <label for="date_naissance" class="form-label">Date de naissance <span
+                                    class="text-danger">*</span></label>
+                            <input type="date" class="form-control @error('date_naissance') is-invalid @enderror"
+                                id="date_naissance" name="date_naissance" required value="{{ old('date_naissance') }}">
+                            @error('date_naissance')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                            <div class="col-md-4 d-none" id="autre_type_piece_container">
                                 <label for="autre_type_piece" class="form-label">Précisez le type de pièce</label>
                                 <input type="text" class="form-control" id="autre_type_piece" name="autre_type_piece"
                                     placeholder="Type de pièce">
                             </div>
                         </div><br>
+                        <div class="row g-3 mt-4">
+                            <div class="col-12 mb-2">
+                                <div class="d-flex align-items-center">
+                                    <span class="fw-bold text-primary text-uppercase small me-3">Urgence & Contact</span>
+                                    <div class="flex-grow-1 border-top border-primary opacity-25"></div>
+                                </div>
+                            </div>
+                            
+                            {{-- Nom Urgence --}}
+                            <div class="col-md-4 mb-4">
+                                <label for="nom_urgence" class="form-label">Nom complet</label>
+                                <input type="text" class="form-control" id="nom_urgence" name="nom_urgence"
+                                    value="{{ old('nom_urgence') }}" placeholder="Nom complet" required>
+                            </div>
+
+                            {{-- Filiation --}}
+                            <div class="col-md-4 mb-4">
+                                <x-select2-filiation :current-value="old('filiation')" />
+                            </div>
+
+                            {{-- Contact --}}
+                            <div class="col-md-4 mb-4">
+                                <label for="telephone2" class="form-label">Contact</label>
+                                <input type="text" class="form-control" id="telephone2" maxlength="10" minlength="10" name="telephone2"
+                                    value="{{ old('telephone2') }}" oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                    placeholder="N° de téléphone" required>
+                            </div>
+                        </div>
 
                         <input type="hidden" name="agent_id" value="{{ optional($agent)->id }}">
                         <input type="hidden" name="mairie_ref" value="{{ optional($agent)->mairie_ref }}">
 
                         <div class="modal-footer d-flex justify-content-end">
-                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                            <button type="submit" class="btn btn-primar px-4 mt-4">
+                                <i class="fas fa-save me-2"></i>Enregistrer
+                            </button>
                         </div>
                 </form>
             </div>

@@ -41,6 +41,10 @@ class StoreCommercantRequest extends FormRequest
             'photo_profil' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // 2MB Max
             'photo_recto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'photo_verso' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'nom_urgence' => 'required|string|max:200',
+            'filiation' => 'required|string|max:150',
+            'telephone2' => 'required|string|max:20',
+            'date_naissance' => 'required|date',
         ];
     }
     

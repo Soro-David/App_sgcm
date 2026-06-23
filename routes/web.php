@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Agent\AgentController as AgentContribuable;
 use App\Http\Controllers\Agent\EncaissementController;
+use App\Http\Controllers\Agent\RechargeController as AgentRechargeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Commercant\PayementController;
 use App\Http\Controllers\Commercant\RechargeController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Mairie\DashboardController;
 use App\Http\Controllers\Mairie\DepenseController;
 use App\Http\Controllers\Mairie\EncaissementController as EncaissementMairie;
 use App\Http\Controllers\Mairie\PaiementController as PaiementMairie;
+use App\Http\Controllers\Mairie\RechargeHistoryController;
 use App\Http\Controllers\Mairie\RecetteController;
 use App\Http\Controllers\Mairie\SecteurController;
 use App\Http\Controllers\Mairie\TacheController;
@@ -301,6 +303,11 @@ Route::middleware(['auth:mairie,finance,financier', 'mairie_finance_bridge'])->p
             Route::put('/{depense}', [DepenseController::class, 'update'])->name('update');
         });
 
+        Route::prefix('recharges')->name('recharge.')->group(function () {
+            Route::get('/historique', [RechargeHistoryController::class, 'index'])->name('history.index');
+            Route::get('/historique-list', [RechargeHistoryController::class, 'getList'])->name('history.list');
+        });
+
     });
 
     /*
@@ -366,7 +373,7 @@ Route::middleware(['auth:mairie,finance,financier', 'mairie_finance_bridge'])->p
 });
 
 // financier
-Route::middleware(['auth:commercant'])->prefix('commercant')->name('commercant.')->group(function () {
+Route::middleware(['auth:commercant'])->prefix('contribuable')->name('commercant.')->group(function () {
     Route::get('/dashboard', [AuthController::class, 'showDashboard'])->name('dashboard');
     Route::get('/ma-carte', [AuthController::class, 'showVirtualCard'])->name('virtual_card');
 
@@ -377,7 +384,11 @@ Route::middleware(['auth:commercant'])->prefix('commercant')->name('commercant.'
     Route::prefix('recharge')->name('recharge.')->group(function () {
         Route::get('/', [RechargeController::class, 'index'])->name('index');
         Route::get('/create', [RechargeController::class, 'create'])->name('create');
+        Route::post('/initialiser', [RechargeController::class, 'initialiser'])->name('initialiser');
+        Route::get('/selection-operateur', [RechargeController::class, 'selectionOperateur'])->name('selection_operateur');
         Route::post('/store', [RechargeController::class, 'store'])->name('store');
+        Route::get('/wave/success', [RechargeController::class, 'rechargeWaveSuccess'])->name('wave_success');
+
     });
 
     Route::prefix('agents')->name('agents.')->group(function () {
@@ -397,9 +408,11 @@ Route::middleware(['auth:commercant'])->prefix('commercant')->name('commercant.'
     });
 
     Route::prefix('payement')->name('payement.')->group(function () {
-        // Route::get('/', [PayementController::class, 'index'])->name('index');
+        Route::get('/selection', [PayementController::class, 'selectionMethode'])->name('selection');
+        Route::post('/direct', [PayementController::class, 'paiementDirect'])->name('direct');
+        Route::get('/wave/success', [PayementController::class, 'paiementWaveSuccess'])->name('wave_success');
         Route::resource('/', PayementController::class);
-        // Route::get('/', [PayementController::class, 'create'])->name('create');
+
         Route::get('/taxes', [PayementController::class, 'listTaxes'])->name('taxes');
         Route::post('/effectuer', [PayementController::class, 'effectuer_paiement'])->name('effectuer');
         Route::get('/historique', [PayementController::class, 'historique'])->name('historique');
@@ -547,6 +560,13 @@ Route::middleware(['auth:agent'])->prefix('agent')->name('agent.')->group(functi
         Route::put('update/{encaissement}', [EncaissementController::class, 'update'])->name('update');
         Route::delete('destroy/{encaissement}', [EncaissementController::class, 'destroy'])->name('destroy');
 
+    });
+
+    Route::prefix('recharge')->name('recharge.')->group(function () {
+        Route::get('/', [AgentRechargeController::class, 'index'])->name('index');
+        Route::post('/search', [AgentRechargeController::class, 'search'])->name('search');
+        Route::get('/create/{commercant}', [AgentRechargeController::class, 'create'])->name('create');
+        Route::post('/store/{commercant}', [AgentRechargeController::class, 'store'])->name('store');
     });
 
     Route::match(['get', 'post'], '/logout', function (Request $request) {

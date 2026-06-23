@@ -62,7 +62,7 @@
                     </div>
 
                     <div class="d-flex justify-content-end mt-4">
-                        <button type="submit" id="save_button" class="btn btn-primar">
+                        <button type="submit" id="save_button" class="btn px-4 primary-btn">
                             <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                             <i class="fas fa-save"></i> Enregistrer
                         </button>

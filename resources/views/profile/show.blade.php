@@ -258,8 +258,7 @@
                             </div>
 
                             <div class="d-flex justify-content-end mt-5">
-                                <button type="submit" class="btn btn-primary px-5 py-2 shadow-sm"
-                                    style="border-radius: 8px;">
+                                <button type="submit" class="btn primary-btn">
                                     <i class="fas fa-save mr-2"></i> Enregistrer les modifications
                                 </button>
                             </div>

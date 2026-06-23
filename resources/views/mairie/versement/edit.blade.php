@@ -58,7 +58,7 @@
                     </div>
                 </div>
 
-                <button class="btn btn-primary" type="submit">Mettre à jour</button>
+                <button class="btn primary-btn" type="submit">Mettre à jour</button>
                 <a href="{{ route('mairie.commerce.index') }}" class="btn btn-secondary">Annuler</a>
             </form>
         </div>

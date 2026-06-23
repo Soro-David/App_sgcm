@@ -107,8 +107,8 @@
 }
 
 .btn-secondary:hover, .btn-light:hover {
-    background-color: #e2e8f0;
-    color: #1e293b;
+    background-color: #1e293b;
+    color: #fff;
 }
 
 /* Icon box in header if present */

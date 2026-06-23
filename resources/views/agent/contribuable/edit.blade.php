@@ -22,16 +22,22 @@
                     @method('PUT')
 
                     <div class="row">
-                        <div class="mb-3 col-md-6">
-                            <label>Nom</label>
+                        <div class="mb-3 col-md-4">
+                            <label>Nom complet</label>
                             <input type="text" name="nom" value="{{ old('nom', $commercant->nom) }}"
                                 class="form-control" required>
                         </div>
 
-                        <div class="mb-3 col-md-6">
+                        <div class="mb-3 col-md-4">
                             <label>Email</label>
                             <input type="email" name="email" value="{{ old('email', $commercant->email) }}"
                                 class="form-control">
+                        </div>
+
+                        <div class="mb-3 col-md-4">
+                            <label>Date de naissance</label>
+                            <input type="date" name="date_naissance" value="{{ old('date_naissance', $commercant->date_naissance) }}"
+                                class="form-control" required>
                         </div>
                     </div>
 
@@ -64,8 +70,20 @@
                         </div>
 
                         <div class="mb-3 col-md-6">
+                            <label>Type Contribuable</label>
+                            <select name="type_contribuable_id" id="type_contribuable" class="form-select select2-com" required>
+                                @foreach ($type_contribuables as $type)
+                                    <option value="{{ $type->id }}"
+                                        {{ $commercant->type_contribuable_id == $type->id ? 'selected' : '' }}>
+                                        {{ $type->libelle }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="mb-3 col-md-6">
                             <label>Taxe(s) applicable(s)</label>
-                            <select name="taxe_ids[]" class="form-select select2" multiple="multiple" required>
+                            <select name="taxe_ids[]" id="taxe_ids" class="form-select select2" multiple="multiple" required>
                                 @foreach ($taxes as $taxe)
                                     <option value="{{ $taxe->id }}"
                                         {{ in_array($taxe->id, $selectedTaxes ?? []) ? 'selected' : '' }}>
@@ -73,6 +91,34 @@
                                     </option>
                                 @endforeach
                             </select>
+                        </div>
+                    <div class="row g-3 mt-4">
+                        <div class="col-12 mb-2">
+                            <div class="d-flex align-items-center">
+                                <span class="fw-bold text-primary text-uppercase small me-3">Urgence & Contact</span>
+                                <div class="flex-grow-1 border-top border-primary opacity-25"></div>
+                            </div>
+                        </div>
+
+                        {{-- Nom Urgence --}}
+                        <div class="col-md-4 mb-4">
+                            <label for="nom_urgence" class="form-label">Nom complet</label>
+                            <input type="text" class="form-control" id="nom_urgence" name="nom_urgence"
+                                value="{{ old('nom_urgence', $commercant->nom_urgence) }}" placeholder="Nom complet" required>
+                        </div>
+
+                        {{-- Filiation --}}
+                        <div class="col-md-4 mb-4">
+                            <x-select2-filiation :current-value="old('filiation', $commercant->filiation)" />
+                        </div>
+
+                        {{-- Contact --}}
+                        <div class="col-md-4 mb-4">
+                            <label for="telephone2" class="form-label">Contact <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="telephone2" maxlength="10" minlength="10"
+                                name="telephone2" value="{{ old('telephone2', $commercant->telephone2) }}"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="N° de téléphone"
+                                required>
                         </div>
                     </div>
 

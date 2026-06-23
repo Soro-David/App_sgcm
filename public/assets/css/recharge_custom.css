@@ -1,0 +1,44 @@
+/* Custom Styles for Recharge Management */
+.border-primary { border-color: #009e5f !important; }
+.text-primary { color: #009e5f !important; }
+.bg-light-primary { background-color: #fff4ec !important; }
+.primary-btn, .btn-primar { background-color: #009e5f !important; border-color: #009e5f !important; }
+.primary-btn:hover, .btn-primar:hover { background-color: #009e5f !important; border-color: #009e5f !important; color: white !important; }
+
+/* Tabs Styling */
+.nav-tabs .nav-link {
+    color: #6c757d;
+    border-bottom: 2px solid transparent !important;
+    background: none;
+}
+.nav-tabs .nav-link.active {
+    color: #009e5f;
+    border-bottom: 2px solid #009e5f !important;
+}
+
+/* Common UI */
+.rounded-4 { border-radius: 1rem !important; }
+.border-dashed { border: 2px dashed #dee2e6; }
+.bg-light-blue { background-color: #e7f1ff; }
+.letter-spacing-1 { letter-spacing: 1px; }
+.transition-all { transition: all 0.3s ease; }
+.hover-translate-y:hover { transform: translateY(-3px); }
+
+/* QR Scanner */
+#reader { background: #f8f9fa; }
+#reader__scan_region video {
+    object-fit: cover !important;
+    border-radius: 12px !important;
+}
+
+/* Multi-amount presets */
+.preset-btn:hover, .btn-check:checked + .preset-btn {
+    background-color: #ff7b0f !important;
+    border-color: #ff7b0f !important;
+    color: white !important;
+    transform: scale(1.05);
+}
+
+/* History DataTables UI */
+#rechargeHistoryTable thead th { border-top: none; }
+.table-responsive { min-height: 400px; }

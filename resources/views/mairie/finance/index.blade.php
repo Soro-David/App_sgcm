@@ -23,7 +23,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th>Date de Création</th>
-                                <th>Nom et Prénom</th>
+                                <th>Nom complet</th>
                                 <th>Rôle</th>
                                 <th>Email</th>
                                 <th>Action</th>

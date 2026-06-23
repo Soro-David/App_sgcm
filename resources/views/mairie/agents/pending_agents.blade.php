@@ -384,7 +384,7 @@
                 @method('PUT')
                 <div class="modal-body p-4">
                     <div class="mb-3">
-                        <label class="form-label" style="font-weight: 600; font-size: .85rem; color: #4a5568;">Nom et Prénom</label>
+                        <label class="form-label" style="font-weight: 600; font-size: .85rem; color: #4a5568;">Nom complet</label>
                         <input type="text" name="name" id="modal_name" class="form-control" style="border-radius: 10px; padding: 10px 14px;" required>
                     </div>
                     <div class="mb-3">

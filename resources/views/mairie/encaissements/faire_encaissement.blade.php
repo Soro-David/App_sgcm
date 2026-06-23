@@ -79,7 +79,7 @@
                                 </div>
 
                                 <div class="d-grid gap-2 mt-4">
-                                    <button type="submit" class="btn btn-primary btn-lg py-3">
+                                    <button type="submit" class="btn primary-btn btn-lg py-3">
                                         <i class="fas fa-check-circle me-2"></i> Confirmer et Enregistrer l'Encaissement
                                     </button>
                                 </div>

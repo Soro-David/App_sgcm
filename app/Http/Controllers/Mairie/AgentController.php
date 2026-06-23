@@ -156,6 +156,7 @@ class AgentController extends Controller
                 },
             ],
             'filiation' => 'required|string|max:255',
+            'nom_urgence' => 'required|string|max:200',
             'mairie_ref' => 'required|exists:mairies,mairie_ref',
             'region' => 'required|string',
             'commune' => 'required|string',
@@ -192,6 +193,7 @@ class AgentController extends Controller
                     'telephone2' => $request->telephone2,
                     'email' => $request->email,
                     'filiation' => $request->filiation,
+                    'nom_urgence' => $request->nom_urgence,
                     'otp_code' => $otp,
                     'otp_expires_at' => now()->addHours(48),
                     'mairie_ref' => $request->mairie_ref,
@@ -214,6 +216,7 @@ class AgentController extends Controller
                     'telephone2' => $request->telephone2,
                     'email' => $request->email,
                     'filiation' => $request->filiation,
+                    'nom_urgence' => $request->nom_urgence,
                     'otp_code' => $otp,
                     'otp_expires_at' => now()->addHours(48),
                     'mairie_ref' => $request->mairie_ref,
@@ -236,6 +239,7 @@ class AgentController extends Controller
                     'telephone2' => $request->telephone2,
                     'email' => $request->email,
                     'filiation' => $request->filiation,
+                    'nom_urgence' => $request->nom_urgence,
                     'remember_token' => $request->_token,
                     'otp_code' => $otp,
                     'otp_expires_at' => now()->addHours(48),
@@ -303,6 +307,7 @@ class AgentController extends Controller
 
             ],
             'filiation' => 'required|string|max:255',
+            'nom_urgence' => 'required|string|max:200',
             'mairie_ref' => 'required|exists:mairies,mairie_ref',
 
         ], [
@@ -332,6 +337,7 @@ class AgentController extends Controller
                 'telephone2' => $request->telephone2,
                 'email' => $request->email,
                 'filiation' => $request->filiation,
+                'nom_urgence' => $request->nom_urgence,
                 'remember_token' => $request->_token,
                 'otp_code' => $otp,
                 'otp_expires_at' => now()->addHours(48),
@@ -421,6 +427,7 @@ class AgentController extends Controller
             'adresse' => 'required|string|max:255',
             'matricule' => 'nullable|string|max:100',
             'filiation' => 'nullable|string|max:255',
+            'nom_urgence' => 'nullable|string|max:200',
             'telephone1' => 'required|string|max:20',
             'telephone2' => 'nullable|string|max:20',
             'email' => 'required|email|max:255',
@@ -443,6 +450,7 @@ class AgentController extends Controller
                     'adresse' => $request->adresse,
                     'matricule' => $request->matricule,
                     'filiation' => $request->filiation,
+                    'nom_urgence' => $request->nom_urgence,
                     'telephone1' => $request->telephone1,
                     'telephone2' => $request->telephone2,
                     'email' => $request->email,
@@ -464,6 +472,7 @@ class AgentController extends Controller
                         'adresse' => $request->adresse,
                         'matricule' => $request->matricule,
                         'filiation' => $request->filiation,
+                        'nom_urgence' => $request->nom_urgence,
                         'telephone1' => $request->telephone1,
                         'telephone2' => $request->telephone2,
                         'email' => $request->email,
@@ -485,6 +494,7 @@ class AgentController extends Controller
                         'adresse' => $request->adresse,
                         'matricule' => $request->matricule,
                         'filiation' => $request->filiation,
+                        'nom_urgence' => $request->nom_urgence,
                         'telephone1' => $request->telephone1,
                         'telephone2' => $request->telephone2,
                         'email' => $request->email,
@@ -543,6 +553,7 @@ class AgentController extends Controller
             'telephone2' => 'nullable|string|max:20',
             'email' => 'required|email|max:255',
             'filiation' => 'required|string|max:255',
+            'nom_urgence' => 'required|string|max:200',
         ], [
             'date_naissance.before' => 'il Doit avoir au moins 16 ans',
         ]);
@@ -558,6 +569,7 @@ class AgentController extends Controller
             'telephone2' => $request->telephone2,
             'email' => $request->email,
             'filiation' => $request->filiation,
+            'nom_urgence' => $request->nom_urgence,
         ]);
 
         return redirect()->route('mairie.agents.list_agent')->with('success', "L'agent a été mis à jour avec succès.");

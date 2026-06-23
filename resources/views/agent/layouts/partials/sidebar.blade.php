@@ -68,7 +68,13 @@
                 <li class="nav-item">
                     <a class="nav-link d-flex align-items-center gap-2" href="{{ route('agent.profile') }}">
                         <i class="fa-solid fa-id-card-clip menu-icon"></i>
-                        <span class="menu-title">Mon compte</span>
+                        <span class="menu-title">Mes Versements</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-2" href="{{ route('agent.recharge.index') }}">
+                        <i class="fa-solid fa-wallet menu-icon"></i>
+                        <span class="menu-title">Rechargement</span>
                     </a>
                 </li>
             @endif

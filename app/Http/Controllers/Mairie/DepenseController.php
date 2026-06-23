@@ -122,11 +122,11 @@ class DepenseController extends Controller
                     $showUrl = route('mairie.depense.show', $row->id);
                     $editUrl = route('mairie.depense.edit', $row->id);
 
-                    $actionBtn  = '<a href="'.$showUrl.'" class="btn btn-info btn-sm me-1" title="Voir les détails">';
-                    $actionBtn .= '<i class="fas fa-eye"></i> Voir</a>';
+                    $actionBtn  = '<a href="'.$showUrl.'" class="btn btn-info btn-sm me-2" title="Voir les détails">';
+                    $actionBtn .= '<i class="fas fa-eye"></i> </a>';
 
-                    $actionBtn .= '<a href="'.$editUrl.'" class="btn btn-success btn-sm" title="Modifier">';
-                    $actionBtn .= '<i class="fas fa-edit"></i> Modifier</a>';
+                    $actionBtn .= '<a href="'.$editUrl.'" class="btn btn-sm btn-warning me-2" title="Modifier">';
+                    $actionBtn .= '<i class="fas fa-edit"></i> </a>';
 
                     return $actionBtn;
                 })

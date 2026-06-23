@@ -17,7 +17,7 @@
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h3 class="card-title">Liste des Agents Collectors</h3>
-                <a href="{{ route('mairie.agents.add_agent') }}" class="btn btn-primary btn-sm">
+                <a href="{{ route('mairie.agents.add_agent') }}" class="btn primary-btn btn-sm">
                     <i class="fas fa-plus"></i> Ajouter un agent
                 </a>
             </div>
@@ -28,7 +28,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th>Ajouter Par</th>
-                                <th>Nom et Prénom</th>
+                                <th>Nom complet</th>
                                 <th>Email</th>
                                 <th>Type</th>
                                 <th>Date de Création</th>

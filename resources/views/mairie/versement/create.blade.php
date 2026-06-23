@@ -134,7 +134,7 @@
                     </div>
 
                     <div class="d-flex justify-content-center mt-4">
-                        <button type="submit" class="btn btn-primary px-5 rounded-pill shadow-sm"><i
+                        <button type="submit" class="btn primary-btn"><i
                                 class="fas fa-save me-2"></i> Enregistrer le Versement</button>
                     </div>
                 </form>

@@ -16,20 +16,6 @@ class CommerceController extends Controller
     /**
      * Display a listing of the resource.
      */
-    // public function index(Request $request)
-    // {
-    //     $agentId = Auth::guard('agent')->id();
-    //     $agent = Auth::guard('agent')->user();
-
-    //     $mairie_ref = $agent->mairie_ref;
-
-    //     $secteurs = Secteur::all();
-    //     $agents = Agent::all();
-
-    //     // dd($$agent->taxe_id);
-
-    //     return view('agent.contribuable.index', compact('secteurs','agents'));
-    // }
 
     public function index(Request $request)
     {

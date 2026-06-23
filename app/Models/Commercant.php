@@ -40,6 +40,10 @@ class Commercant extends Authenticatable
         'otp_code',
         'otp_expires_at',
         'last_activity',
+        'nom_urgence',
+        'filiation',
+        'telephone2',
+        'date_naissance',
     ];
 
     protected $casts = [

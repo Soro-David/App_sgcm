@@ -17,7 +17,7 @@
                         <div class="input-group input-group-lg">
                             <input type="text" name="query" id="searchInput" class="form-control"
                                 placeholder="Numéro commerce, Nom ou Email..." required>
-                            <button class="btn btn-primary" type="submit">
+                            <button class="btn primary-btn" type="submit">
                                 <i class="fas fa-search me-1"></i> Rechercher
                             </button>
                         </div>

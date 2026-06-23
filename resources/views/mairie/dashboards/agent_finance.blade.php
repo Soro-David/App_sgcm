@@ -74,7 +74,7 @@
                 <div class="premium-card p-4">
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <h5 class="fw-bold mb-0">Collègues en Ligne</h5>
-                        <button class="btn btn-primary btn-sm rounded-pill px-4" id="refresh-users">
+                        <button class="btn primary-btn btn-sm rounded-pill px-4" id="refresh-users">
                             <i class="fas fa-sync-alt me-2"></i> Actualiser
                         </button>
                     </div>

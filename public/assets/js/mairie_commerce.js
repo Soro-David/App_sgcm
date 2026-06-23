@@ -15,6 +15,7 @@ $(document).ready(function () {
             { data: 'created_at', name: 'created_at' },
             { data: 'num_commerce', name: 'num_commerce' },
             { data: 'nom', name: 'nom' },
+            { data: 'type_contribuable', name: 'type_contribuable' },
             { data: 'email', name: 'email' },
             { data: 'telephone', name: 'telephone' },
             { data: 'recenseur', name: 'recenseur' },

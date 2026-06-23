@@ -12,14 +12,6 @@
                 </a>
             </li>
 
-            <!-- Mes Taxes -->
-            <li class="nav-item {{ Request::routeIs('commercant.virtual_card') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('commercant.virtual_card') }}">
-                    <i class="fa-solid fa-id-card menu-icon"></i>
-                    <span class="menu-title">Ma carte virtuelle</span>
-                </a>
-            </li>
-
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('commercant.payement.create') }}">
                     <i class="fa-solid fa-arrow-trend-up menu-icon"></i>
@@ -37,8 +29,16 @@
             <!-- Recharge -->
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('commercant.recharge.index') }}">
-                    <i class="typcn typcn-credit-card menu-icon"></i>
-                    <span class="menu-title">Mon compte</span>
+                    <i class="fa-solid fa-wallet menu-icon"></i>
+                    <span class="menu-title">Mon Portefeuille</span>
+                </a>
+            </li>
+
+            <!-- Mes Taxes -->
+            <li class="nav-item {{ Request::routeIs('commercant.virtual_card') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('commercant.virtual_card') }}">
+                    <i class="fa-solid fa-id-card menu-icon"></i>
+                    <span class="menu-title">Ma carte virtuelle</span>
                 </a>
             </li>
 

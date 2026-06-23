@@ -10,6 +10,7 @@ $(document).ready(function () {
         columns: [
             { data: 'num_commerce', name: 'num_commerce' },
             { data: 'nom', name: 'nom' },
+            { data: 'type_contribuable', name: 'type_contribuable' },
             { data: 'telephone', name: 'telephone' },
             { data: 'dernier_paiement', name: 'dernier_paiement', orderable: false, searchable: false },
             { data: 'statut_paiement', name: 'statut_paiement', orderable: false, searchable: false },

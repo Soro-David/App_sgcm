@@ -36,6 +36,7 @@ class Finance extends Authenticatable
         'remember_token',
         'matricule',
         'filiation',
+        'nom_urgence',
         'photo_profil',
     ];
 

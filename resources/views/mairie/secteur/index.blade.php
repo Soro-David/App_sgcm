@@ -23,7 +23,7 @@
                     <a href="{{ route('mairie.secteurs.export.pdf') }}" class="btn btn-outline-danger">
                         <i class="fas fa-file-pdf"></i> PDF
                     </a>
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addMairieModal">
+                    <button class="btn primary-btn" data-bs-toggle="modal" data-bs-target="#addMairieModal">
                         <i class="fas fa-plus"></i> Ajouter un secteur
                     </button>
                 </div>
@@ -45,7 +45,7 @@
                             required>
                     </div>
                     <div class="col-auto">
-                        <button type="submit" class="btn btn-primary mb-3 mt-3">
+                        <button type="submit" class="btn primary-btn mb-3 mt-3">
                             <i class="fas fa-upload"></i> Importer
                         </button>
                     </div>

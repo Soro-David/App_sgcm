@@ -12,69 +12,66 @@
             </div>
         </div>
 
-        <!-- Statistics Card -->
+        <!-- Statistics Cards -->
         <div class="row">
-            <div class="col-12 grid-margin stretch-card">
-                <div class="card card-statistics shadow-sm border-0"
+            <div class="col-md-4 mb-4">
+                <div class="card card-statistics shadow-sm border-0 h-100"
                     style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; border-radius: 15px;">
-                    <div class="card-body p-4">
-                        <div class="row align-items-center">
-                            <div class="col-md-4 text-center border-right-md">
-                                <p class="mb-1 opacity-75">Total Encaissé</p>
-                                <h2 class="font-weight-bold mb-0">{{ number_format($totalEncaisse, 0, ',', ' ') }}
-                                    <small>FCFA</small></h2>
-                            </div>
-                            <div class="col-md-4 text-center border-right-md">
-                                <p class="mb-1 opacity-75">Montant Versé</p>
-                                <h2 class="font-weight-bold mb-0">{{ number_format($totalVerse, 0, ',', ' ') }}
-                                    <small>FCFA</small></h2>
-                            </div>
-                            <div class="col-md-4 text-center">
-                                <p class="mb-1 opacity-75">Dette (Reste à verser)</p>
-                                <h2 class="font-weight-bold mb-0 text-warning">
-                                    {{ number_format($detteActuelle, 0, ',', ' ') }} <small>FCFA</small></h2>
-                            </div>
-                        </div>
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-wallet mb-3 opacity-50" style="font-size: 1.5rem;"></i>
+                        <p class="mb-1 opacity-75">Total Encaissé</p>
+                        <h2 class="font-weight-bold mb-0">{{ number_format($totalEncaisse, 0, ',', ' ') }}
+                            <small>FCFA</small></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card card-statistics shadow-sm border-0 h-100"
+                    style="background: linear-gradient(135deg, #edd626 0%, #fc8712 100%); color: white; border-radius: 15px;">
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-hand-holding-usd mb-3 opacity-50" style="font-size: 1.5rem;"></i>
+                        <p class="mb-1 opacity-75">Montant Versé</p>
+                        <h2 class="font-weight-bold mb-0">{{ number_format($totalVerse, 0, ',', ' ') }}
+                            <small>FCFA</small></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card card-statistics shadow-sm border-0 h-100"
+                    style="background: linear-gradient(135deg, #e34242 0%, #e34242 100%); color: white; border-radius: 15px;">
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-exclamation-circle mb-3 opacity-50" style="font-size: 1.5rem;"></i>
+                        <p class="mb-1 opacity-75">Dette (Reste à verser)</p>
+                        <h2 class="font-weight-bold mb-0">
+                            {{ number_format($detteActuelle, 0, ',', ' ') }} <small>FCFA</small></h2>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Quick Actions Menu -->
+        <!-- Quick Actions -->
         <div class="row mb-4">
-            <div class="col-md-6 mb-3 mb-md-0">
-                <a href="{{ route('agent.encaissement.index') }}" class="text-decoration-none">
-                    <div class="card action-card shadow-sm border-0 h-100"
-                        style="border-radius: 12px; transition: transform 0.2s;">
-                        <div class="card-body d-flex align-items-center">
-                            <div class="icon-box bg-primary-light p-3 rounded-circle mr-3">
-                                <i class="fas fa-money-bill-wave fa-2x text-primary"></i>
+            <div class="col-12">
+                <div class="card shadow-sm border-0" style="border-radius: 25px;">
+                    <div class="card-body p-4">
+                        <h5 class="text-uppercase font-weight-bold mb-3" style="letter-spacing: 0.5px; color: #000; font-family: sans-serif;">ACTIONS RAPIDES</h5>
+                        <hr class="mb-4" style="border-top: 1px solid #e0e0e0;">
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <a href="{{ route('agent.encaissement.index') }}" class="btn text-white w-100" 
+                                   style="background-color: #ff7b0f; border-radius: 50px; font-weight: 600; display: flex; align-items: center; justify-content: center; border: none; font-size: 1.1rem; transition: all 0.3s; padding: 12px;">
+                                    <i class="fas fa-credit-card mr-2 text-white  me-4"></i> Faire un encaissement
+                                </a>
                             </div>
-                            <div>
-                                <h5 class="mb-0 font-weight-bold">Faire un encaissement</h5>
-                                <small class="text-muted">Enregistrer un nouveau paiement de taxe</small>
+                            <div class="col-6">
+                                <a href="{{ route('agent.contribuable.index') }}" class="btn w-100" 
+                                   style="background-color: transparent; color: #ff7b0f; border: 2px solid #ff7b0f; border-radius: 50px; font-weight: 600; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all 0.3s; padding: 10px;">
+                                    <i class="fas fa-chart-line mr-2 me-4"></i> Tableau de bord
+                                </a>
                             </div>
-                            <i class="fas fa-chevron-right ml-auto text-muted"></i>
                         </div>
                     </div>
-                </a>
-            </div>
-            <div class="col-md-6">
-                <a href="{{ route('agent.contribuable.index') }}" class="text-decoration-none">
-                    <div class="card action-card shadow-sm border-0 h-100"
-                        style="border-radius: 12px; transition: transform 0.2s;">
-                        <div class="card-body d-flex align-items-center">
-                            <div class="icon-box bg-success-light p-3 rounded-circle mr-3">
-                                <i class="fas fa-users fa-2x text-success"></i>
-                            </div>
-                            <div>
-                                <h5 class="mb-0 font-weight-bold">Liste de contribuable</h5>
-                                <small class="text-muted">Gérer et consulter vos contribuables</small>
-                            </div>
-                            <i class="fas fa-chevron-right ml-auto text-muted"></i>
-                        </div>
-                    </div>
-                </a>
+                </div>
             </div>
         </div>
 
@@ -129,23 +126,13 @@
     </div>
 
     <style>
-        .bg-primary-light {
-            background-color: rgba(59, 130, 246, 0.1);
-        }
-
-        .bg-success-light {
-            background-color: rgba(34, 197, 94, 0.1);
-        }
-
-        .action-card:hover {
-            transform: translateY(-5px);
-            background-color: #f8f9fa;
+        /* Quick Actions styling */
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
         }
 
         @media (min-width: 768px) {
-            .border-right-md {
-                border-right: 1px solid rgba(255, 255, 255, 0.2);
-            }
         }
     </style>
 @endsection

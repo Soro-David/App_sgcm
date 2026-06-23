@@ -112,35 +112,24 @@ $(function () {
      $('#payment-form').on('submit', function (e) {
         e.preventDefault();
 
-        const form = $(this);
-        const submitButton = $('#submit-button');
+        const taxeId = $('#taxe_id').val();
+        const nb = $('#nombre_periodes').val();
+        const montant = $('#montant').val();
 
-        submitButton.prop('disabled', true).text('Paiement en cours...');
-
-        $.post(form.attr('action'), form.serialize())
-            .done(function (response) {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Succès',
-                    text: response.message,
-                    confirmButtonText: 'OK'
-                });
-                reloadHistorique();
-                // Relance le calcul automatique pour la taxe actuelle.
-                fetchAndDisplayPeriods();
-            })
-            .fail(function (jqXHR) {
-                const errorMessage = jqXHR.responseJSON?.message || "Une erreur est survenue lors du paiement.";
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Erreur',
-                    text: errorMessage,
-                    confirmButtonText: 'OK'
-                });
-            })
-            .always(function () {
-                submitButton.prop('disabled', false).text('Payer');
+        if (!taxeId || !nb || !montant) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Attention',
+                text: 'Veuillez remplir tous les champs avant de continuer.',
+                confirmButtonText: 'OK'
             });
+            return;
+        }
+
+        // Redirection vers la page de sélection du mode de paiement
+        const url = window.payementConfig.selectionUrl + 
+                    `?taxe_id=${taxeId}&nombre_periodes=${nb}&montant=${montant}`;
+        window.location.href = url;
     });
 
     initHistoriqueTable();

@@ -7,6 +7,7 @@ use App\Models\Commercant;
 use App\Models\Mairie;
 use App\Models\Secteur;
 use App\Models\Taxe;
+use App\Models\TypeContribuable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -33,8 +34,9 @@ class CommerceController extends Controller
         $secteurs = Secteur::where('mairie_ref', $commercant->mairie_ref)->get();
 
         $selectedTaxes = $commercant->taxes->pluck('id')->toArray();
+        $type_contribuables = TypeContribuable::where('mairie_ref', $commercant->mairie_ref)->get();
 
-        return view('mairie.commercant.edit', compact('commercant', 'taxes', 'secteurs', 'selectedTaxes'));
+        return view('mairie.commercant.edit', compact('commercant', 'taxes', 'secteurs', 'selectedTaxes', 'type_contribuables'));
     }
 
     /**
@@ -48,6 +50,7 @@ class CommerceController extends Controller
             'telephone' => 'nullable|string|max:20',
             'adresse' => 'nullable|string|max:255',
             'secteur_id' => 'required|integer|exists:secteurs,id',
+            'type_contribuable_id' => 'required|integer|exists:type_contribuables,id',
             'taxe_ids' => 'nullable|array',
             'taxe_ids.*' => 'exists:taxes,id',
         ]);
@@ -59,6 +62,7 @@ class CommerceController extends Controller
         $commercant->telephone = $data['telephone'] ?? null;
         $commercant->adresse = $data['adresse'] ?? null;
         $commercant->secteur_id = $data['secteur_id'];
+        $commercant->type_contribuable_id = $data['type_contribuable_id'];
 
         // Met à jour taxe_id uniquement si présent dans la requête
         if (isset($data['taxe_ids'])) {
@@ -93,7 +97,7 @@ class CommerceController extends Controller
             ->pluck('mairie_ref');
 
         $commercants = Commercant::whereIn('mairie_ref', $mairie_ref)
-            ->with('agent')
+            ->with(['agent', 'typeContribuable'])
             ->select([
                 'id',
                 'nom',
@@ -101,6 +105,7 @@ class CommerceController extends Controller
                 'email',
                 'telephone',
                 'agent_id',
+                'type_contribuable_id',
                 'created_at',
             ]);
 
@@ -110,6 +115,9 @@ class CommerceController extends Controller
             })
             ->addColumn('recenseur', function ($commercant) {
                 return $commercant->agent ? $commercant->agent->name : 'N/A';
+            })
+            ->addColumn('type_contribuable', function ($commercant) {
+                return $commercant->typeContribuable ? $commercant->typeContribuable->libelle : 'Non défini';
             })
             ->addColumn('action', function ($commercant) {
                 $editUrl = route('mairie.commerce.edit', $commercant->id);

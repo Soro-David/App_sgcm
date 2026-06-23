@@ -1,7 +1,7 @@
 @extends('mairie.layouts.app')
 
 @section('content')
-    <div class="container py-5">
+    <div class="container py-2">
         <h4 class="fw-bold mb-4">Modifier l'Agent</h4>
         <div class="card shadow-sm w-100 border-0">
             <div class="card-body">
@@ -103,21 +103,33 @@
                                     Recouvrement</option>
                             </select>
                         </div>
-                        <div class="col-12 mt-4 mb-3">
-                            <div class="flex align-items-center">
-                                <span class="fw-bold text-primary text-uppercase small me-3">Urgence & Contact</span>
-                                <div class="flex-grow-1 border-top border-primary opacity-25"></div>
+                        <div class="row g-3 mt-4">
+                            <div class="col-12 mb-2">
+                                <div class="flex align-items-center">
+                                    <span class="fw-bold text-primary text-uppercase small me-3">Urgence & Contact</span>
+                                    <div class="flex-grow-1 border-top border-primary opacity-25"></div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-md-6 mb-4">
-                            <x-select2-filiation :current-value="old('filiation', $agent->filiation)" />
-                        </div>
-                        {{-- Contact --}}
-                        <div class="col-md-6 mb-4">
-                            <label for="telephone2" class="form-label">Contact <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="telephone2" maxlength="10" name="telephone2"
-                                value="{{ old('telephone2', $agent->telephone2) }}"
-                                oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+                            
+                            {{-- Nom Urgence --}}
+                            <div class="col-md-4 mb-4">
+                                <label for="nom_urgence" class="form-label">Nom complet</label>
+                                <input type="text" class="form-control" id="nom_urgence" name="nom_urgence"
+                                    value="{{ old('nom_urgence', $agent->nom_urgence ?? '') }}" placeholder="Nom complet" required>
+                            </div>
+
+                            {{-- Filiation --}}
+                            <div class="col-md-4 mb-4">
+                                <x-select2-filiation :current-value="old('filiation', $agent->filiation)" />
+                            </div>
+
+                            {{-- Contact --}}
+                            <div class="col-md-4 mb-4">
+                                <label for="telephone2" class="form-label">Contact <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="telephone2" maxlength="10" minlength="10" name="telephone2"
+                                    value="{{ old('telephone2', $agent->telephone2) }}" oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                    placeholder="N° de téléphone" required>
+                            </div>
                         </div>
 
                     </div>
@@ -126,7 +138,7 @@
                     <div class="d-flex justify-content-end mt-4">
                         <a href="{{ route('mairie.agents.list_agent') }}"
                             class="btn btn-secondary px-4 py-2 me-2">Annuler</a>
-                        <button type="submit" class="btn btn-primary px-5 py-2 shadow-sm">
+                        <button type="submit" class="btn primary-btn shadow-sm">
                             <i class="fa fa-save me-2"></i> Mettre à jour l'Agent
                         </button>
                     </div>

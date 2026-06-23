@@ -1,7 +1,17 @@
 $(document).ready(function () {
     // Initialisation des librairies Select2
-    $('.select2').select2({ width: '100%', placeholder: '-- Sélectionnez une ou plusieurs taxes --', allowClear: true });
-    $('.select2-com').select2({ width: '100%', placeholder: '-- Sélectionnez type de contribuables --', allowClear: true });
+    $('#taxe_ids').select2({ 
+        theme: 'bootstrap-5',
+        width: '100%', 
+        placeholder: '-- Sélectionnez une ou plusieurs taxes --', 
+        allowClear: true 
+    });
+    $('.select2-com').select2({ 
+        theme: 'bootstrap-5',
+        width: '100%', 
+        placeholder: '-- Sélectionnez type de contribuables --', 
+        allowClear: true 
+    });
 
     /**
      * Configure le bouton d'upload pour ouvrir le sélecteur de fichiers ou la caméra.

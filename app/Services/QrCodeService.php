@@ -12,7 +12,7 @@ class QrCodeService
     public function generateForCommercant(Commercant $commercant): string
     {
         $secteurNom = $commercant->secteur->nom ?? 'Non défini';
-        $mairieNom = $commercant->mairie->nom ?? 'Non défini';
+        $mairieNom = $commercant->mairie->name ?? 'Non défini';
 
         $qrData = sprintf(
             "ID: %s\nNuméro commerce: %s\nTéléphone: %s\nSecteur: %s\nMairie: %s\nURL: %s",

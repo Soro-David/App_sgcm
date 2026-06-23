@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use App\Services\PaymentService;
 
 class PayementController extends Controller
 {
@@ -48,6 +49,111 @@ class PayementController extends Controller
 
         return response()->json(['data' => $historique]);
     }
+
+    public function selectionMethode(Request $request)
+    {
+        $request->validate([
+            'taxe_id' => 'required|exists:taxes,id',
+            'nombre_periodes' => 'required|integer|min:1',
+            'montant' => 'required|numeric',
+        ]);
+
+        $taxe = Taxe::findOrFail($request->taxe_id);
+        $nombre_periodes = $request->nombre_periodes;
+        $montant = $request->montant;
+        $commercant = Auth::guard('commercant')->user();
+
+        $solde = Solde::where('commercant_id', $commercant->id)->first();
+        $soldeDisponible = $solde ? $solde->montant : 0;
+
+        return view('commercant.payement.selection', compact('taxe', 'nombre_periodes', 'montant', 'soldeDisponible'));
+    }
+
+    public function paiementDirect(Request $request, PaymentService $paymentService)
+    {
+        $request->validate([
+            'taxe_id' => 'required|exists:taxes,id',
+            'nombre_periodes' => 'required|integer|min:1',
+            'operateur' => 'required|string|in:wave,mtn,orange,moov',
+        ]);
+
+        $commercant = Auth::guard('commercant')->user();
+        $taxe = Taxe::find($request->taxe_id);
+        $montantTotal = $taxe->montant * $request->nombre_periodes;
+
+        // Si l'opérateur est Wave, on utilise l'API
+        if ($request->operateur === 'wave') {
+            // Dans un flux réel, on sauvegarderait l'intention de paiement "en attente"
+            // Et on le validerait via Webhook. Pour l'instant, on redirige avec succès vers la même logique.
+            $successUrl = route('commercant.payement.wave_success', [
+                'taxe_id' => $taxe->id,
+                'nombre_periodes' => $request->nombre_periodes
+            ]);
+            $errorUrl = route('commercant.payement.create');
+
+            $waveData = $paymentService->processWavePayment($montantTotal, 'XOF', $successUrl, $errorUrl);
+
+            // Wave renvoie wave_launch_url
+            if ($waveData && isset($waveData['wave_launch_url'])) {
+                // Redirection vers l'interface sécurisée de Wave
+                return redirect($waveData['wave_launch_url']);
+            } elseif ($waveData && isset($waveData['checkout_url'])) {
+                // Au cas où c'est checkout_url
+                return redirect($waveData['checkout_url']);
+            }
+
+            return redirect()->route('commercant.payement.create')->with('error', 'Erreur lors de l\'initialisation du paiement Wave.');
+        }
+
+        // --- Logique locale pour les autres opérateurs (simulation directe temporaire) ---
+        return $this->validerPaiementDirectDb($commercant, $taxe, $request->nombre_periodes, $request->operateur);
+    }
+
+    /**
+     * Traitement du retour de succès de Wave
+     */
+    public function paiementWaveSuccess(Request $request)
+    {
+        $request->validate([
+            'taxe_id' => 'required|exists:taxes,id',
+            'nombre_periodes' => 'required|integer|min:1',
+        ]);
+
+        $commercant = Auth::guard('commercant')->user();
+        $taxe = Taxe::find($request->taxe_id);
+
+        return $this->validerPaiementDirectDb($commercant, $taxe, $request->nombre_periodes, 'wave');
+    }
+
+    /**
+     * Enregistre le paiement direct en base de données.
+     */
+    private function validerPaiementDirectDb(Commercant $commercant, Taxe $taxe, $nombre_periodes, $operateur)
+    {
+        try {
+            DB::transaction(function () use ($commercant, $taxe, $nombre_periodes, $operateur) {
+                $periodesAPayer = $this->getUnpaidPeriodsAsDates($taxe, $commercant, (int) $nombre_periodes);
+
+                foreach ($periodesAPayer as $periode) {
+                    PaiementTaxe::create([
+                        'mairie_ref' => $commercant->mairie_ref,
+                        'secteur_id' => $commercant->secteur_id,
+                        'taxe_id' => $taxe->id,
+                        'num_commerce' => $commercant->num_commerce,
+                        'montant' => $taxe->montant,
+                        'statut' => 'payé',
+                        'periode' => \Carbon\Carbon::parse($periode)->toDateString(),
+                        'mode_paiement' => strtoupper($operateur)
+                    ]);
+                }
+            });
+        } catch (\Exception $e) {
+            return redirect()->route('commercant.payement.create')->with('error', 'Une erreur est survenue lors du paiement direct.');
+        }
+
+        return redirect()->route('commercant.payement.create')->with('success', 'Paiement effectué avec succès via ' . strtoupper($operateur) . '.');
+    }
+
 
     public function effectuer_paiement(Request $request): JsonResponse
     {
@@ -105,6 +211,7 @@ class PayementController extends Controller
                         'montant' => $taxe->montant,
                         'statut' => 'payé',
                         'periode' => \Carbon\Carbon::parse($periode)->toDateString(),
+                        'mode_paiement' => 'Solde compte'
                     ]);
                 }
             });

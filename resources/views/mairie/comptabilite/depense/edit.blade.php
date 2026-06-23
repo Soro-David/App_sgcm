@@ -65,7 +65,7 @@
 
                 <div class="d-flex justify-content-end mt-4">
                     <a href="{{ route('mairie.depense.index') }}" class="btn btn-secondary me-2">Annuler</a>
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn primary-btn">
                         <i class="typcn typcn-input-checked"></i> Mettre à jour
                     </button>
                 </div>

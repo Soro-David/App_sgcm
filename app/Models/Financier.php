@@ -37,6 +37,7 @@ class Financier extends Authenticatable
         "created_at",
         'matricule',
         'filiation',
+        'nom_urgence',
         'photo_profil',
     ];
 

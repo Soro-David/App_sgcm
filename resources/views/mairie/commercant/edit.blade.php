@@ -11,7 +11,7 @@
 
                 <div class="row">
                     <div class="mb-3 col-md-6">
-                        <label>Nom</label>
+                        <label>Nom complet</label>
                         <input type="text" name="nom" value="{{ old('nom', $commercant->nom) }}" class="form-control" required>
                     </div>
 
@@ -46,8 +46,20 @@
                     </div>
 
                     <div class="mb-3 col-md-6">
+                        <label>Type Contribuable</label>
+                        <select name="type_contribuable_id" id="type_contribuable" class="form-select select2-com" required>
+                            @foreach ($type_contribuables as $type)
+                                <option value="{{ $type->id }}"
+                                    {{ $commercant->type_contribuable_id == $type->id ? 'selected' : '' }}>
+                                    {{ $type->libelle }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="mb-3 col-md-6" id="taxe_ids_container">
                         <label>Taxe(s) applicable(s)</label>
-                        <select name="taxe_ids[]" class="form-select select2" multiple="multiple" required>
+                        <select name="taxe_ids[]" id="taxe_ids" class="form-select select2" multiple="multiple" required>
                             @foreach ($taxes as $taxe)
                                 <option value="{{ $taxe->id }}" 
                                     {{ in_array($taxe->id, $selectedTaxes ?? []) ? 'selected' : '' }}>
@@ -58,7 +70,7 @@
                     </div>
                 </div>
 
-                <button class="btn btn-primary" type="submit">Mettre à jour</button>
+                <button class="btn primary-btn" type="submit">Mettre à jour</button>
                 <a href="{{ route('mairie.commerce.index') }}" class="btn btn-secondary">Annuler</a>
             </form>
         </div>

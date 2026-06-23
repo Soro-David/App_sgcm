@@ -112,9 +112,13 @@ class EncaissementController extends Controller implements HasMiddleware
         $secteurIds = $agent->secteur_id ?? [];
 
         $commercants = Commercant::whereIn('secteur_id', $secteurIds)
-            ->select('id', 'num_commerce', 'nom', 'telephone');
+            ->with('typeContribuable')
+            ->select('id', 'num_commerce', 'nom', 'telephone', 'type_contribuable_id');
 
         return datatables()->of($commercants)
+            ->addColumn('type_contribuable', function ($commercant) {
+                return $commercant->typeContribuable ? $commercant->typeContribuable->libelle : 'Non défini';
+            })
             ->addColumn('dernier_paiement', function ($commercant) {
                 $dernierPaiement = PaiementTaxe::where('num_commerce', $commercant->num_commerce)
                     ->orderBy('periode', 'desc')

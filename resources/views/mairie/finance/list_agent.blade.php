@@ -13,7 +13,7 @@
                         <thead>
                             <tr>
                                 <th>Ajouter Par</th>
-                                <th>Nom et Prénom</th>
+                                <th>Nom complet</th>
                                 <th>Email</th>
                                 <th>Rôle</th>
                                 <th>Date de création</th>

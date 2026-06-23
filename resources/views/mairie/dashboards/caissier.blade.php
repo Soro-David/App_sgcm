@@ -34,13 +34,13 @@
                     </div>
                     <div class="btn-group bg-light p-1 rounded-pill shadow-sm">
                         <a href="{{ route('mairie.dashboard.index', ['filter' => 'jour']) }}"
-                            class="btn btn-sm {{ $stats['currentFilter'] === 'jour' ? 'btn-primary rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Jour</a>
+                            class="btn btn-sm {{ $stats['currentFilter'] === 'jour' ? 'primary-btn rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Jour</a>
                         <a href="{{ route('mairie.dashboard.index', ['filter' => 'mois']) }}"
-                            class="btn btn-sm {{ $stats['currentFilter'] === 'mois' ? 'btn-primary rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Mois</a>
+                            class="btn btn-sm {{ $stats['currentFilter'] === 'mois' ? 'primary-btn rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Mois</a>
                         <a href="{{ route('mairie.dashboard.index', ['filter' => 'annee']) }}"
-                            class="btn btn-sm {{ $stats['currentFilter'] === 'annee' ? 'btn-primary rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Année</a>
+                            class="btn btn-sm {{ $stats['currentFilter'] === 'annee' ? 'primary-btn rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Année</a>
                         <a href="{{ route('mairie.dashboard.index', ['filter' => 'tout']) }}"
-                            class="btn btn-sm {{ $stats['currentFilter'] === 'tout' ? 'btn-primary rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Tout</a>
+                            class="btn btn-sm {{ $stats['currentFilter'] === 'tout' ? 'primary-btn rounded-pill px-4' : 'btn-light border-0 rounded-pill px-3 text-muted' }}">Tout</a>
                     </div>
                 </div>
             </div>
@@ -78,7 +78,7 @@
                         <i class="fas fa-cash-register"></i>
                     </div>
                     <div class="stat-label">Action Rapide</div>
-                    <a href="{{ route('mairie.caisse.index') }}" class="btn btn-primary w-100 mt-3 rounded-pill">
+                    <a href="{{ route('mairie.caisse.index') }}" class="btn primary-btn w-100 mt-3 rounded-pill">
                         <i class="fas fa-plus me-2"></i> Nouvel Encaissement
                     </a>
                 </div>

@@ -322,7 +322,24 @@
     padding: 15px 50px !important;  
     font-size: 1.5rem;     
     font-weight: 600 !important;  
-    border-radius: 8px !important;  
+    border-radius: 8px !important; 
+    padding: 10px 20px !important;
+    margin-left: 10px !important;
+    margin-right: 10px !important;
+}
+.primary-btn {
+    background-color: #ff7b0f !important;
+    border-color: #ff7b0f !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    
+}
+
+.primary-btn:hover {
+    background-color: #fff !important; /* Slightly darker orange for hover */
+    color: #ff7b0f !important;
+    border-color: #ff7b0f !important;
+    border: 2px solid #ff7b0f !important;
 }
 
 /* .btn-danger {

@@ -72,7 +72,7 @@
                     <div class="d-flex justify-content-end mt-3">
                         <button type="button" id="cancelEdit" class="btn btn-secondary mr-2"
                             style="display: none;">Annuler</button>
-                        <button type="submit" id="submitBtn" class="btn btn-success">Enregistrer</button>
+                        <button type="submit" id="submitBtn" class="btn btn-success">Programmer</button>
                     </div>
                 </form>
             </div>

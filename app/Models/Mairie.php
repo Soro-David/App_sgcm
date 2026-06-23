@@ -41,6 +41,7 @@ class Mairie extends Authenticatable
         'added_by',
         'matricule',
         'filiation',
+        'nom_urgence',
         'photo_profil',
         'logo',
     ];

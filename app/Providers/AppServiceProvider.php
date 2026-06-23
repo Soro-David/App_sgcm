@@ -8,6 +8,7 @@ use App\Models\Financier;
 use App\Models\Mairie;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -27,6 +28,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Schema::defaultStringLength(1050);
+
+        // Forcer l'URL racine et le schéma HTTPS pour ngrok
+        // Cela garantit que route() et url() génèrent des URLs https://
+        // ce qui est requis par l'API Wave pour success_url et error_url
+        $appUrl = config('app.url');
+        if ($appUrl && str_starts_with($appUrl, 'https://')) {
+            URL::forceRootUrl($appUrl);
+            URL::forceScheme('https');
+        }
 
         // ViewComposer : injecte le compteur d'agents pending dans le sidebar
         View::composer('mairie.layouts.partials.sidebar', function ($view) {

@@ -8,7 +8,7 @@
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                             aria-label="Close"></button>
                     </div>
-                    <form action="{{ route('commercant.recharge.store') }}" method="POST">
+                    <form action="{{ route('commercant.recharge.initialiser') }}" method="POST">
                         @csrf
                         <div class="modal-body p-4">
                             <div class="mb-3">

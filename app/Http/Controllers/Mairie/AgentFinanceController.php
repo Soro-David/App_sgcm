@@ -9,6 +9,8 @@ use App\Models\Mairie;
 use App\Notifications\MairieAgentInvitationNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -54,6 +56,7 @@ class AgentFinanceController extends Controller
             'adresse' => 'required|string|max:255',
             'matricule' => 'nullable|string|max:100',
             'filiation' => 'nullable|string|max:255',
+            'nom_urgence' => 'required|string|max:200',
             'telephone1' => 'required|string|max:20',
             'telephone2' => 'nullable|string|max:20',
             'email' => [
@@ -109,6 +112,7 @@ class AgentFinanceController extends Controller
                     'added_by' => $added_by,
                     'matricule' => $request->matricule,
                     'filiation' => $request->filiation,
+                    'nom_urgence' => $request->nom_urgence,
                 ]);
             } else {
                 $agent = Finance::create([
@@ -131,6 +135,7 @@ class AgentFinanceController extends Controller
                     'added_by' => $added_by,
                     'matricule' => $request->matricule,
                     'filiation' => $request->filiation,
+                    'nom_urgence' => $request->nom_urgence,
                 ]);
             }
 
@@ -153,7 +158,7 @@ class AgentFinanceController extends Controller
 
             $current_user = Auth::guard('mairie')->user() ?? Auth::guard('finance')->user();
             $mairie_ref = $current_user->mairie_ref;
-            $currentUserId = auth()->id();
+            $currentUserId = $current_user->id;
 
             if (! $mairie_ref) {
                 return response()->json(['error' => 'Mairie non authentifiée.'], 401);
@@ -172,7 +177,7 @@ class AgentFinanceController extends Controller
                     'role',
                     'added_by',
                     'created_at',
-                    \DB::raw("'financier' as source_table")
+                    DB::raw("'financier' as source_table")
                 ]);
 
             $query = $financeQuery->union($financierQuery);
@@ -199,7 +204,7 @@ class AgentFinanceController extends Controller
                 ->make(true);
 
         } catch (\Exception $e) {
-            \Log::error('Erreur lors de la récupération des agents finance pour DataTables : '.$e->getMessage());
+            Log::error('Erreur lors de la récupération des agents finance pour DataTables : '.$e->getMessage());
 
             return response()->json(['error' => 'Une erreur interne est survenue : '.$e->getMessage()], 500);
         }
@@ -236,6 +241,7 @@ class AgentFinanceController extends Controller
             'adresse' => 'required|string|max:255',
             'matricule' => 'nullable|string|max:100',
             'filiation' => 'nullable|string|max:255',
+            'nom_urgence' => 'nullable|string|max:200',
             'telephone1' => 'required|string|max:20',
             'telephone2' => 'nullable|string|max:20',
             'email' => [
@@ -269,6 +275,7 @@ class AgentFinanceController extends Controller
                 'email' => $request->email,
                 'matricule' => $request->matricule,
                 'filiation' => $request->filiation,
+                'nom_urgence' => $request->nom_urgence,
             ];
 
             if ($source === 'finance') {

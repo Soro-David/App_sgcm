@@ -12,18 +12,28 @@
         $('.s2-filiation-input').each(function () {
             var $el = $(this);
 
-            // Éviter la double initialisation qui peut bloquer l'interactivité
             if ($el.hasClass('select2-hidden-accessible')) {
                 return;
             }
 
-            // Configuration pour Select2 avec support Tags et Thème Bootstrap 5
             var options = {
                 tags: true,
                 placeholder: "Sélectionner ou saisir une filiation",
                 allowClear: true,
                 width: '100%',
-                theme: 'bootstrap-5', // Crucial pour le rendu correct avec le CSS chargé
+                theme: 'bootstrap-5',
+                // S'assurer que la valeur saisie est bien prise en compte even if empty space
+                createTag: function (params) {
+                    var term = $.trim(params.term);
+                    if (term === '') {
+                        return null;
+                    }
+                    return {
+                        id: term,
+                        text: term,
+                        newTag: true
+                    };
+                },
                 language: {
                     noResults: function () {
                         return "Aucun résultat trouvé. Appuyez sur Entrée pour ajouter.";
@@ -31,13 +41,11 @@
                 }
             };
 
-            // Gestion du parent si on est dans une modal (fix focus standard)
             var $modal = $el.closest('.modal');
             if ($modal.length) {
                 options.dropdownParent = $modal;
             }
 
-            // Initialisation de Select2
             $el.select2(options);
         });
     }

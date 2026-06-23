@@ -32,7 +32,8 @@
                                 </th>
                                 <th>Date de Création</th>
                                 <th>Numéro du Commerce</th>
-                                <th>Nom</th>
+                                <th>Nom complet</th>
+                                <th>Type contribuable</th>
                                 <th>Email</th>
                                 <th>Téléphone</th>
                                 <th>Action</th>

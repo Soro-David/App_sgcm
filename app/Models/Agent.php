@@ -39,6 +39,7 @@ class Agent extends Authenticatable
         'added_by',
         'matricule',
         'filiation',
+        'nom_urgence',
         'photo_profil',
     ];
 

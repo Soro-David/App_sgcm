@@ -15,7 +15,8 @@
                     <thead class="table-light">
                         <tr>
                             <th>N° Commerce</th>
-                            <th>Nom</th>
+                            <th>Nom complet</th>
+                            <th>Type contribuable</th>
                             <th>Téléphone</th>
                             <th>Dernier Paiement</th>
                             <th>Statut (Mois)</th>
