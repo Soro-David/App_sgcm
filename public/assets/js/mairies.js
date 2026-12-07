@@ -9,61 +9,66 @@ $(document).ready(function () {
     });
 
     const mairiesTableElement = $('#mairiesTable');
-    const ajaxUrl = mairiesTableElement.data('ajax-url');
-    const langUrl = mairiesTableElement.data('lang-url');
-    console.log(mairiesTableElement,ajaxUrl,langUrl);
-    // Initialisation de la DataTable
-    const table = mairiesTableElement.DataTable({
-        responsive: true,
-        processing: true,
-        serverSide: true,
-        language: {
-            url: langUrl
-        },
-        ajax: ajaxUrl,
-        columns: [
-            { data: 'created_at', name: 'created_at' },
-            { data: 'name', name: 'name' },
-            { data: 'email', name: 'email' },
-            {
-                data: 'action',
-                name: 'action',
-                orderable: false,
-                searchable: false
-            }
-        ],
-    });
+    if (mairiesTableElement.length && typeof $.fn.DataTable !== 'undefined') {
+        const ajaxUrl = mairiesTableElement.data('ajax-url');
+        const langUrl = mairiesTableElement.data('lang-url') || '/js/fr-FR.json';
 
-    // Recherche par colonne dans le footer
-    mairiesTableElement.find('tfoot input').on('keyup change clear', function () {
-        const index = $(this).closest('th').index();
-        if (table.column(index).search() !== this.value) {
-            table.column(index).search(this.value).draw();
+        if ($.fn.DataTable.isDataTable('#mairiesTable')) {
+            $('#mairiesTable').DataTable().destroy();
         }
-    });
 
-    // Gestion de la suppression
-    mairiesTableElement.on('click', '.btn-delete', function () {
-        const deleteUrl = $(this).data('url');
-        if (confirm('Êtes-vous sûr de vouloir supprimer cette mairie ?')) {
-            $.ajax({
-                url: deleteUrl,
-                type: 'POST', // Laravel attend une requête POST pour la méthode DELETE via formulaire/AJAX
-                data: {
-                    // _token n'est plus nécessaire ici car il est déjà dans ajaxSetup
-                    _method: 'DELETE'
-                },
-                success: function (response) {
-                    alert(response.success || 'Suppression réussie.');
-                    table.ajax.reload(); // recharge les données de la table
-                },
-                error: function (jqXHR) {
-                    alert('Erreur lors de la suppression.');
-                    console.error(jqXHR.responseText);
+        // Initialisation de la DataTable
+        const table = mairiesTableElement.DataTable({
+            responsive: true,
+            processing: true,
+            serverSide: true,
+            language: {
+                url: langUrl
+            },
+            ajax: ajaxUrl,
+            columns: [
+                { data: 'created_at', name: 'created_at' },
+                { data: 'name', name: 'name' },
+                { data: 'email', name: 'email' },
+                {
+                    data: 'action',
+                    name: 'action',
+                    orderable: false,
+                    searchable: false
                 }
-            });
-        }
-    });
+            ],
+        });
+
+        // Recherche par colonne dans le footer
+        mairiesTableElement.find('tfoot input').on('keyup change clear', function () {
+            const index = $(this).closest('th').index();
+            if (table.column(index).search() !== this.value) {
+                table.column(index).search(this.value).draw();
+            }
+        });
+
+        // Gestion de la suppression
+        mairiesTableElement.on('click', '.btn-delete', function () {
+            const deleteUrl = $(this).data('url');
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette mairie ?')) {
+                $.ajax({
+                    url: deleteUrl,
+                    type: 'POST',
+                    data: {
+                        _method: 'DELETE'
+                    },
+                    success: function (response) {
+                        alert(response.success || 'Suppression réussie.');
+                        table.ajax.reload();
+                    },
+                    error: function (jqXHR) {
+                        alert('Erreur lors de la suppression.');
+                        console.error(jqXHR.responseText);
+                    }
+                });
+            }
+        });
+    }
 
     // Gestion du chargement dynamique des communes dans le modal
     $('#region').on('change', function() {
@@ -213,31 +218,4 @@ document.addEventListener('DOMContentLoaded', function () {
     if (mairieSelect.value) {
        // fetchMairieInfos(mairieSelect.value); // Normalement déjà géré par le PHP/Blade
     }
-});
-
-
-$(document).ready(function () {
-    
-    // On détruit l'instance précédente pour éviter les conflits
-    if ($.fn.DataTable.isDataTable('#mairieTable')) {
-        $('#mairieTable').DataTable().destroy();
-    }
-        const ajaxUrl = mairieTable.data('url');
-    // On initialise la DataTable
-    $('#mairieTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: ajaxUrl, // Assurez-vous que ce nom est correct !
-        columns: [
-            { data: 'name', name: 'name' },
-            { data: 'action', name: 'action', orderable: false, searchable: false },
-        ],
-        // Ajout pour un meilleur affichage des erreurs AJAX dans la console
-        error: function (jqXHR, textStatus, errorThrown) {
-            console.error("Erreur AJAX DataTables : ", textStatus, errorThrown);
-            console.error("Réponse du serveur : ", jqXHR.responseText);
-            alert("Une erreur est survenue lors du chargement des données. Veuillez vérifier la console du navigateur.");
-        }
-    });
-
 });

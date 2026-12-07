@@ -207,7 +207,7 @@
 @endsection
 
 @push('js')
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ asset('assets/vendors/chart.js/chart.umd.js') }}"></script>
     <script>
         // Configuration de Region Chart
         const regionCtx = document.getElementById('regionChart').getContext('2d');

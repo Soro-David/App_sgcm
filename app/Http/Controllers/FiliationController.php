@@ -25,10 +25,10 @@ class FiliationController extends Controller
             }
         };
 
-        $filiations = Agent::whereNotNull('filiation')->where('filiation', '!=', '')->where($filter)->distinct()->pluck('filiation')
-            ->merge(Mairie::whereNotNull('filiation')->where('filiation', '!=', '')->where($filter)->distinct()->pluck('filiation'))
-            ->merge(Finance::whereNotNull('filiation')->where('filiation', '!=', '')->where($filter)->distinct()->pluck('filiation'))
-            ->merge(Financier::whereNotNull('filiation')->where('filiation', '!=', '')->where($filter)->distinct()->pluck('filiation'))
+        $filiations = Agent::query()->whereNotNull('filiation')->where('filiation', '!=', '')->where($filter)->distinct()->pluck('filiation')
+            ->merge(Mairie::query()->whereNotNull('filiation')->where('filiation', '!=', '')->where($filter)->distinct()->pluck('filiation'))
+            ->merge(Finance::query()->whereNotNull('filiation')->where('filiation', '!=', '')->where($filter)->distinct()->pluck('filiation'))
+            ->merge(Financier::query()->whereNotNull('filiation')->where('filiation', '!=', '')->where($filter)->distinct()->pluck('filiation'))
             ->unique()
             ->sort()
             ->values();
